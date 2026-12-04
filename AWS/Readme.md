@@ -7,6 +7,7 @@ aws configure list-profiles
 export AWS_PROFILE=sesha-write
 
 Acc id: 466567470934
+mail: seshaec1999@gmail.com
 ```
 
 1. [EBS-Volume-size-increase](https://github.com/SeshadriRC/documentation/blob/main/AWS/Activities/EBS-Volume-size-increase.md)
