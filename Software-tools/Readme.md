@@ -18,6 +18,15 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
+## Eksctl
+
+- [CLI install unix](https://docs.aws.amazon.com/eks/latest/eksctl/installation.html)
+
+```bash
+sesha@Sesha-PC:~$ eksctl version
+0.233.0
+```
+
 ## Helm
 
 ```bash
@@ -25,11 +34,6 @@ winget install Helm.Helm
 ```
 
 - install in [ubuntu](https://helm.sh/docs/intro/install/#from-script)
-
-## VSCode
-
-- Download for windows in [website](https://code.visualstudio.com/download?_exp_download=fb315fc982)
-- Extension - Kubernetes
 
 
 ## Kubectl
@@ -74,6 +78,10 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uvx google-agents-cli setup
 ```
 
+## VSCode
+
+- Download for windows in [website](https://code.visualstudio.com/download?_exp_download=fb315fc982)
+- Extension - Kubernetes
 
 ##  WSL
 
