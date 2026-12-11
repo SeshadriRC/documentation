@@ -5,6 +5,7 @@
 ```bash
 sesha@Sesha-PC:~$ cat ~/.bashrc  | grep agy
 alias agyd='agy --dangerously-skip-permissions'
+source ~/.bashrc
 ```
 
 ## AWS CLI
