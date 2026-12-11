@@ -2,6 +2,11 @@
 
 [Antigravity-cli](https://antigravity.google/download/?os=linux#antigravity-cli)
 
+```bash
+sesha@Sesha-PC:~$ cat ~/.bashrc  | grep agy
+alias agyd='agy --dangerously-skip-permissions'
+```
+
 ## AWS CLI
 
 - Install using [irm](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
