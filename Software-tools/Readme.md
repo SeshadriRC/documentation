@@ -1,7 +1,12 @@
+## Antigravity
+
+[Antigravity-cli](https://antigravity.google/download/?os=linux#antigravity-cli)
+
 ## AWS CLI
 
 - Install using [irm](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - Install in ubuntu, follow the official [doc](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+
 
 ## Docker Desktop
 
