@@ -13,6 +13,25 @@ A comprehensive reference for network diagnostics, SSL/TLS certificate managemen
 - [5. Network Diagnostics & Packet Sniffing](#5-network-diagnostics--packet-sniffing)
 
 ---
+# Connectivity troubleshooting
+
+```bash
+telnet <ip> <port>  ---> only tcp connection establish , it won't show http
+
+curl -s https://3.110.107.110:8200/v1/sys/health
+ 
+above cmd not showing output, so run curl with verbose output
+curl -v https://3.110.107.110:8200/v1/sys/health
+
+Use -k to skip certificate verification:
+curl -k https://3.110.107.110:8200/v1/sys/health
+
+
+curl -k -s -o /dev/null -w "HTTP Status: %{http_code}\n" \
+https://3.110.107.110:8200/v1/sys/health
+
+curl -k -v https://3.110.107.110:8200/v1/sys/health
+```
 
 ## 1. OpenSSL Certificate Inspection & Validation
 
