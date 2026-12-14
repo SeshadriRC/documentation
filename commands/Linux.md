@@ -382,6 +382,10 @@ rsync -avzP --delete /local/build/ user@remote:/var/www/html/
 
 # Secure file copy (SCP)
 scp -P 2222 app.jar user@remote:/opt/app/
+
+# Transfer pem file from your local computer
+scp -i ~/.ssh/my-key.pem ~/.ssh/my-key.pem ubuntu@13.203.193.128:/home/ubuntu/
+
 ```
 
 [Back to Top ↑](#table-of-contents)
