@@ -48,6 +48,12 @@ sudo dmidecode -t memory
 
 # Check system time, time zone, and NTP synchronization
 timedatectl
+
+# AWS Cloud init log
+sudo cat /var/log/cloud-init-output.log
+sudo cloud-init status --long
+sudo cat /var/lib/cloud/instance/scripts/part-001
+
 ```
 
 [Back to Top ↑](#table-of-contents)
