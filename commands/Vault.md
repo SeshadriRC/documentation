@@ -13,6 +13,7 @@ A comprehensive reference for secrets management, KV-v2 engine operations, Raft 
 - [5. Policies & Access Control (RBAC)](#5-policies--access-control-rbac)
 - [6. Kubernetes Authentication Integration](#6-kubernetes-authentication-integration)
 - [7. Audit Logging](#7-audit-logging)
+- [8. AppRole Authentication](#8-approle-authentication)
 
 ---
 
@@ -220,6 +221,44 @@ vault audit list
 
 # Disable audit logging
 vault audit disable file
+```
+
+[Back to Top ↑](#table-of-contents)
+
+---
+
+## 8. AppRole Authentication
+
+> **Vault UI Note:** Vault's web UI only displays mount settings under **Access → Authentication Methods → `approle/`**. To view or manage AppRoles inside the UI, use the **Browser CLI** (`>_` icon in the top bar: `list auth/approle/role`, `read auth/approle/role/<role-name>`) or **Tools → API explorer**.
+
+```bash
+# Enable AppRole authentication method
+vault auth enable approle
+
+# List enabled auth methods (verify approle/ mount)
+vault auth list
+
+# Create or update an AppRole bound to a policy
+vault write auth/approle/role/jenkins-role \
+  token_policies="jenkins-policy" \
+  token_ttl=1h \
+  token_max_ttl=4h \
+  secret_id_ttl=0
+
+# List all AppRoles
+vault list auth/approle/role
+
+# Inspect an AppRole configuration
+vault read auth/approle/role/jenkins-role
+
+# Retrieve role_id and generate a new secret_id
+vault read auth/approle/role/jenkins-role/role-id
+vault write -f auth/approle/role/jenkins-role/secret-id
+
+# Authenticate using AppRole credentials (returns a Vault token)
+vault write auth/approle/login \
+  role_id="<role-id>" \
+  secret_id="<secret-id>"
 ```
 
 [Back to Top ↑](#table-of-contents)
