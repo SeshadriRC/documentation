@@ -11,6 +11,7 @@ A comprehensive reference for network diagnostics, SSL/TLS certificate managemen
 - [3. Let's Encrypt & Certbot](#3-lets-encrypt--certbot)
 - [4. Nginx Reverse Proxy Administration](#4-nginx-reverse-proxy-administration)
 - [5. Network Diagnostics & Packet Sniffing](#5-network-diagnostics--packet-sniffing)
+- [6. Find Listening Ports by Process Name](#6-find-listening-ports-by-process-name)
 
 ---
 # Connectivity troubleshooting
@@ -170,6 +171,29 @@ dig @8.8.8.8 company.com +trace
 # Inspect all DNS records (A, CNAME, MX, TXT)
 dig company.com ANY
 dig company.com TXT
+```
+
+[Back to Top ↑](#table-of-contents)
+
+---
+
+## 6. Find Listening Ports by Process Name
+
+> **Note:** Services like HashiCorp Vault often run under a dedicated system user (e.g., `vault`). Running `ss`, `lsof`, or `netstat` without `sudo` as a regular user hides process names/PIDs owned by other users, so `grep vault` will return nothing unless run with `sudo`.
+
+```bash
+# Find listening TCP/UDP ports by process name using ss
+sudo ss -tulnp | grep vault
+
+# Filter directly by command name using lsof (no grep needed)
+sudo lsof -i -P -n -a -c vault
+
+# Find listening ports by process name using netstat
+sudo netstat -tulnp | grep vault
+
+# Inspect the systemd unit to locate the config file, then check configured listener ports
+systemctl cat vault
+sudo grep -E 'address|listener' /etc/vault.d/vault.hcl
 ```
 
 [Back to Top ↑](#table-of-contents)
