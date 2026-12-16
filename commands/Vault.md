@@ -104,6 +104,10 @@ vault token revoke -accessor <accessor-id>
 # Enable KV version 2 secrets engine at path secret/
 vault secrets enable -path=secret kv-v2
 
+# List mounted secrets engines and check KV version (e.g., secret/ v2)
+vault secrets list
+vault secrets list -detailed
+
 # Write / Update secrets (creates a new version)
 vault kv put secret/database \
   username="dbadmin" \
@@ -118,6 +122,10 @@ vault kv get -field=password secret/database
 
 # Output secret formatted as JSON
 vault kv get -format=json secret/database | jq -r .data.data.password
+
+# Read a KV v2 secret via HTTP API (note '/data/' after the mount name)
+curl -s -H "X-Vault-Token: $VAULT_TOKEN" \
+  "$VAULT_ADDR/v1/secret/data/database" | jq .data.data
 
 # Read a specific older version of secret
 vault kv get -version=1 secret/database
