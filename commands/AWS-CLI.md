@@ -31,6 +31,18 @@ aws configure --profile sesha-write
 # List configured profiles
 aws configure list-profiles
 
+# Show active configuration values, sources, and credential locations
+aws configure list
+# Example output:
+# NAME       : VALUE                    : TYPE                    : LOCATION
+# profile    : <not set>                : None                    : None
+# access_key : ****************XXXX     : shared-credentials-file :
+# secret_key : ****************XXXX     : shared-credentials-file :
+# region     : ap-south-1               : config-file             : ~/.aws/config
+
+# Inspect stored AWS credentials file
+cat ~/.aws/credentials
+
 # Set the active profile for current shell session
 export AWS_PROFILE=sesha-write
 export AWS_DEFAULT_REGION=ap-south-1
